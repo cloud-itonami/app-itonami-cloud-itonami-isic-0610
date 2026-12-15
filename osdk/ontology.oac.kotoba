@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0610
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.crudeextractionisic0610.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0610")
+  (:iri-base "https://itonami.cloud/ns/crude-extraction-isic-0610#")
+
+  (class :crude-extraction-isic-0610/WellIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:crude-extraction-isic-0610/DomainGovernedArtifact])
+    (:primary-key :crude-extraction-isic-0610/entityId)
+    (:required [:crude-extraction-isic-0610/entityId :crude-extraction-isic-0610/wellId :crude-extraction-isic-0610/fieldCode :crude-extraction-isic-0610/latitude :crude-extraction-isic-0610/longitude :crude-extraction-isic-0610/drillingDepthMeters :crude-extraction-isic-0610/casingDiameterMm])
+    (:invariant "Every WellSafetyAssessment must pass all range checks defined in crude.registry before the associated WellIntake is marked production-ready.")
+    (:meaning "Autonomous governance agent that enforces well-safety regulatory compliance through reservoir-pressure, annular-vs-MAASP, water-cut, and H2S"))
+
+  (class :crude-extraction-isic-0610/WellSafetyAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:crude-extraction-isic-0610/DomainGovernedArtifact])
+    (:primary-key :crude-extraction-isic-0610/entityId)
+    (:required [:crude-extraction-isic-0610/entityId :crude-extraction-isic-0610/assessmentId :crude-extraction-isic-0610/jurisdictionCode :crude-extraction-isic-0610/maaspValue :crude-extraction-isic-0610/annularPressurePsi :crude-extraction-isic-0610/waterCutPercent :crude-extraction-isic-0610/h2sConcentrationPpm])
+    (:invariant "CrudeAdvisor recommendations must never exceed the MAASP limit or the jurisdictional production quota for the associated RegulatoryJurisdict")
+    (:meaning "Advisory agent that recommends optimal lifting schedules and production rates based on well performance data and jurisdictional constraints."))
+
+  (class :crude-extraction-isic-0610/CrudeLift
+    (:extends [:kotoba/Resource])
+    (:implements [:crude-extraction-isic-0610/DomainGovernedArtifact])
+    (:primary-key :crude-extraction-isic-0610/entityId)
+    (:required [:crude-extraction-isic-0610/entityId :crude-extraction-isic-0610/liftId :crude-extraction-isic-0610/barrelVolume :crude-extraction-isic-0610/apiGravity :crude-extraction-isic-0610/liftTimestamp :crude-extraction-isic-0610/transportMode :crude-extraction-isic-0610/destinationFacilityId])
+    (:invariant "Each ProductionSettlement record must have a unique settlementId and its grossRevenueUsd must equal the sum of all associated CrudeLift barr")
+    (:meaning "Immutable audit ledger that records all production settlement events with cryptographic integrity for transparency and dispute resolution."))
+
+  (class :crude-extraction-isic-0610/ProductionSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:crude-extraction-isic-0610/DomainGovernedArtifact])
+    (:primary-key :crude-extraction-isic-0610/entityId)
+    (:required [:crude-extraction-isic-0610/entityId :crude-extraction-isic-0610/settlementId :crude-extraction-isic-0610/grossRevenueUsd :crude-extraction-isic-0610/royaltyOwedUsd :crude-extraction-isic-0610/netOperatorRevenueUsd :crude-extraction-isic-0610/settlementPeriodStart :crude-extraction-isic-0610/settlementPeriodEnd])
+    (:invariant "An OperatorProfile cannot be marked isCertified=true unless a valid licenseNumber exists and the registrationTimestamp is within the license")
+    (:meaning "Identity management service that maintains verified operator credentials, license status, and certification records."))
+
+  (class :crude-extraction-isic-0610/RegulatoryJurisdiction
+    (:extends [:kotoba/Resource])
+    (:implements [:crude-extraction-isic-0610/DomainGovernedArtifact])
+    (:primary-key :crude-extraction-isic-0610/entityId)
+    (:required [:crude-extraction-isic-0610/entityId :crude-extraction-isic-0610/jurisdictionCode :crude-extraction-isic-0610/jurisdictionName :crude-extraction-isic-0610/countryCode :crude-extraction-isic-0610/regulatoryFrameworkVersion :crude-extraction-isic-0610/lastUpdated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governing regulatory body or jurisdiction under which well-safety and production rules are enforced."))
+
+  (class :crude-extraction-isic-0610/OperatorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:crude-extraction-isic-0610/DomainGovernedArtifact])
+    (:primary-key :crude-extraction-isic-0610/entityId)
+    (:required [:crude-extraction-isic-0610/entityId :crude-extraction-isic-0610/operatorId :crude-extraction-isic-0610/operatorName :crude-extraction-isic-0610/licenseNumber :crude-extraction-isic-0610/activeWellsCount :crude-extraction-isic-0610/registrationTimestamp :crude-extraction-isic-0610/isCertified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A profile record for a community operator who manages crude extraction activities under this blueprint."))
+
+  (relation :crude-extraction-isic-0610/wellHasSafetyAssessment
+    (:from :crude-extraction-isic-0610/WellIntake)
+    (:to :crude-extraction-isic-0610/WellSafetyAssessment)
+    (:foreign-key :crude-extraction-isic-0610/entityId))
+
+  (relation :crude-extraction-isic-0610/wellProducedCrudeLift
+    (:from :crude-extraction-isic-0610/WellIntake)
+    (:to :crude-extraction-isic-0610/CrudeLift)
+    (:foreign-key :crude-extraction-isic-0610/entityId))
+
+  (relation :crude-extraction-isic-0610/crudeLiftSettledInProduction
+    (:from :crude-extraction-isic-0610/CrudeLift)
+    (:to :crude-extraction-isic-0610/ProductionSettlement)
+    (:foreign-key :crude-extraction-isic-0610/entityId))
+
+  (relation :crude-extraction-isic-0610/jurisdictionGovernsAssessment
+    (:from :crude-extraction-isic-0610/RegulatoryJurisdiction)
+    (:to :crude-extraction-isic-0610/WellSafetyAssessment)
+    (:foreign-key :crude-extraction-isic-0610/entityId))
+
+  (relation :crude-extraction-isic-0610/operatorManagesWell
+    (:from :crude-extraction-isic-0610/OperatorProfile)
+    (:to :crude-extraction-isic-0610/WellIntake)
+    (:foreign-key :crude-extraction-isic-0610/entityId))
+
+  (action :crude-extraction-isic-0610/register-well-intake
+    (:target :crude-extraction-isic-0610/WellIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new WellIntake record with geological and operational parameters for a newly drilled well."))
+
+  (action :crude-extraction-isic-0610/perform-safety-assessment
+    (:target :crude-extraction-isic-0610/WellSafetyAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a per-jurisdiction well-safety regulatory assessment including MAASP, annular pressure, water-cut, and H2S range checks."))
+
+  (action :crude-extraction-isic-0610/record-crude-lift
+    (:target :crude-extraction-isic-0610/CrudeLift)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a crude oil lifting event from a well with volume, API gravity, and transport details."))
+
+  (action :crude-extraction-isic-0610/settle-production
+    (:target :crude-extraction-isic-0610/ProductionSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Reconciles lifted crude volumes against revenue and royalty obligations for a defined settlement period."))
+
+  (action :crude-extraction-isic-0610/certify-operator
+    (:target :crude-extraction-isic-0610/OperatorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates an OperatorProfile to reflect current safety certification status."))
+
+)
