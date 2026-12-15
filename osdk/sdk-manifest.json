@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-061-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic0610",
+  "ontologySha256": "9df1ad9aa307af1991bfca251d0fe8e19d07a3c73ccb7b8e9205944a20568289",
+  "ontologyMetadataSha256": "6a86ff8b82e1702c4131cd7fc3bc125e94599ae16207423e22e8ab36b7c4284f",
+  "sdkTreeSha256": "426bb8686a08dadf739acd57b139185e751d5e296443c5e302eaa3bf079646db",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "952685a065d6a0719837ae522611318735bdba35d052ba6f697c1c986bc1a73f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2ac85c688563f962e4434388009ca6956b8f11eec8a70a7665a206adeb0c0fa3"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "35fd14bd77b2db8c65677036a9993a098122fd2fc0bdde614bd5d2674b5856c9"
+    },
+    {
+      "path": "sdk/ontology/actions/certifyOperator.ts",
+      "sha256": "2307de45fd43f1ce0cf14e090bca801ee97791cd598add48d882037ad4a751ae"
+    },
+    {
+      "path": "sdk/ontology/actions/performSafetyAssessment.ts",
+      "sha256": "d528952c64a220802ed880ffb612692406d75f9ec42c6337e6c18678c2b40895"
+    },
+    {
+      "path": "sdk/ontology/actions/recordCrudeLift.ts",
+      "sha256": "c00c7ecdb4d3b30d0e7a5f231f3a5fd4db8ef10db38be4cc5c78d1d56f85cc5f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerWellIntake.ts",
+      "sha256": "a2e4338379778fb9ac014e85be219bb7d3acad699a0659a53786cc0237c7be95"
+    },
+    {
+      "path": "sdk/ontology/actions/settleProduction.ts",
+      "sha256": "eccdf6d04ab583fa14fc0cf1d214f0d3a92cdab941dd819ea9a07885307b78cc"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7499aeb52ab926ecd7102bbcaa0369e378c241681a01f4b057ef05bbec3438f2"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b98cf99cbfa8c9fd424a7f14df251b9f5602a8b250854e8a0cb4f4726fcd702d"
+    },
+    {
+      "path": "sdk/ontology/objects/CrudeLift.ts",
+      "sha256": "739b630d0263c121dce9cfdbcd7bd8195031f83157487ddc63165591affa87b4"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorProfile.ts",
+      "sha256": "b433c502843212c628015b999529d10458bd638abcb00c36237438c5ec121bfe"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionSettlement.ts",
+      "sha256": "f3ed50c0a05dc121bdc61d708410035e55b1a80415897e0f9f859b39f0620457"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryJurisdiction.ts",
+      "sha256": "69cc0f3ec9bcabbe1f1634d7719201cf7c9bef92fb5173213df89dba44fed8cd"
+    },
+    {
+      "path": "sdk/ontology/objects/WellIntake.ts",
+      "sha256": "c527ea5a88e624f3c32404cc82a3d7a3c5854a45ab7442b282c5bc253388ceac"
+    },
+    {
+      "path": "sdk/ontology/objects/WellSafetyAssessment.ts",
+      "sha256": "4efd7c7b376e2475715887ccde5061be9371653904ca7e75045d6cdefb6a666e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
