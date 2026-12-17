@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrudeLift } from './CrudeLift.js';
+import type { Isic0610SchemeEntry } from './Isic0610SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionSettlement {
+export namespace Isic0610Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'grossRevenueUsd'
-    | 'netOperatorRevenueUsd'
-    | 'royaltyOwedUsd'
-    | 'settlementId'
-    | 'settlementPeriodEnd'
-    | 'settlementPeriodStart'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly crudeLift: $SingleLinkAccessor<CrudeLift>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0610SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,12 +58,6 @@ export namespace ProductionSettlement {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,39 +70,39 @@ export namespace ProductionSettlement {
     /**
      *   property status: active
      *
-     *   display name: 'GrossRevenueUsd'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly grossRevenueUsd: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NetOperatorRevenueUsd'
+     *   display name: 'ReceiptId'
      */
-    readonly netOperatorRevenueUsd: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RoyaltyOwedUsd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly royaltyOwedUsd: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementId'
+     *   display name: 'RootCid'
      */
-    readonly settlementId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementPeriodEnd'
+     *   display name: 'SchemeEntryId'
      */
-    readonly settlementPeriodEnd: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementPeriodStart'
+     *   display name: 'StorageBackend'
      */
-    readonly settlementPeriodStart: $PropType['timestamp'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace ProductionSettlement {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionSettlement, ProductionSettlement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0610Receipt, Isic0610Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionSettlement.Props = keyof ProductionSettlement.Props,
-  > = $Osdk.Instance<ProductionSettlement, OPTIONS, K>;
+    K extends keyof Isic0610Receipt.Props = keyof Isic0610Receipt.Props,
+  > = $Osdk.Instance<Isic0610Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionSettlement.Props = keyof ProductionSettlement.Props,
+    K extends keyof Isic0610Receipt.Props = keyof Isic0610Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionSettlement extends $ObjectTypeDefinition {
+export interface Isic0610Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionSettlement';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0610Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionSettlement.ObjectSet;
-    props: ProductionSettlement.Props;
-    linksType: ProductionSettlement.Links;
-    strictProps: ProductionSettlement.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProductionSettlement';
-    description: 'A financial settlement record for crude production, reconciling lifted volumes against revenue and royalty obligations.';
-    displayName: 'Production Settlement';
+    objectSet: Isic0610Receipt.ObjectSet;
+    props: Isic0610Receipt.Props;
+    linksType: Isic0610Receipt.Links;
+    strictProps: Isic0610Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0610Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0610.';
+    displayName: 'ISIC-0610 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface ProductionSettlement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crudeLift: $ObjectMetadata.Link<CrudeLift, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic0610SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,12 +193,6 @@ export interface ProductionSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,39 +205,39 @@ export interface ProductionSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrossRevenueUsd'
+       *   display name: 'OntologyVerificationState'
        */
-      grossRevenueUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NetOperatorRevenueUsd'
+       *   display name: 'ReceiptId'
        */
-      netOperatorRevenueUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoyaltyOwedUsd'
+       *   display name: 'RepositoryAnchorId'
        */
-      royaltyOwedUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementId'
+       *   display name: 'RootCid'
        */
-      settlementId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementPeriodEnd'
+       *   display name: 'SchemeEntryId'
        */
-      settlementPeriodEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementPeriodStart'
+       *   display name: 'StorageBackend'
        */
-      settlementPeriodStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface ProductionSettlement extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionSettlement';
+    rid: 'ri.Isic0610Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionSettlement = {
+export const Isic0610Receipt = {
   type: 'object',
-  apiName: 'ProductionSettlement',
+  apiName: 'Isic0610Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionSettlement',
+    rid: 'ri.Isic0610Receipt',
   },
-} satisfies ProductionSettlement & { internalDoNotUseMetadata: { rid: string } } as ProductionSettlement;
+} satisfies Isic0610Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0610Receipt;

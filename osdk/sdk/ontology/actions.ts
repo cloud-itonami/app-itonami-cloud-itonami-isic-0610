@@ -1,5 +1,3 @@
-export { certifyOperator } from './actions/certifyOperator.js';
-export { performSafetyAssessment } from './actions/performSafetyAssessment.js';
-export { recordCrudeLift } from './actions/recordCrudeLift.js';
-export { registerWellIntake } from './actions/registerWellIntake.js';
-export { settleProduction } from './actions/settleProduction.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

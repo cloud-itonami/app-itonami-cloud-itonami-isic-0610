@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WellIntake } from './WellIntake.js';
-import type { ProductionSettlement } from './ProductionSettlement.js';
+import type { Isic0610ConceptNode } from './Isic0610ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CrudeLift {
+export namespace Isic0610CrosswalkEdge {
   export type PropertyKeys =
-    | 'apiGravity'
-    | 'barrelVolume'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'destinationFacilityId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'liftId'
-    | 'liftTimestamp'
-    | 'transportMode'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly productionSettlements: ProductionSettlement.ObjectSet;
-    readonly wellIntake: $SingleLinkAccessor<WellIntake>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0610ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApiGravity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly apiGravity: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BarrelVolume'
+     *   display name: 'ConceptNodeId'
      */
-    readonly barrelVolume: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,21 +58,15 @@ export namespace CrudeLift {
     /**
      *   property status: active
      *
-     *   display name: 'DestinationFacilityId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly destinationFacilityId: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -89,21 +82,33 @@ export namespace CrudeLift {
     /**
      *   property status: active
      *
-     *   display name: 'LiftId'
+     *   display name: 'MappingRelation'
      */
-    readonly liftId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LiftTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly liftTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransportMode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly transportMode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace CrudeLift {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CrudeLift, CrudeLift.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0610CrosswalkEdge, Isic0610CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrudeLift.Props = keyof CrudeLift.Props,
-  > = $Osdk.Instance<CrudeLift, OPTIONS, K>;
+    K extends keyof Isic0610CrosswalkEdge.Props = keyof Isic0610CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0610CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrudeLift.Props = keyof CrudeLift.Props,
+    K extends keyof Isic0610CrosswalkEdge.Props = keyof Isic0610CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CrudeLift extends $ObjectTypeDefinition {
+export interface Isic0610CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CrudeLift';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0610CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CrudeLift.ObjectSet;
-    props: CrudeLift.Props;
-    linksType: CrudeLift.Links;
-    strictProps: CrudeLift.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CrudeLift';
-    description: 'A recorded crude oil lifting operation from a well, capturing volume, timing, and transport parameters.';
-    displayName: 'Crude Lift Event';
+    objectSet: Isic0610CrosswalkEdge.ObjectSet;
+    props: Isic0610CrosswalkEdge.Props;
+    linksType: Isic0610CrosswalkEdge.Links;
+    strictProps: Isic0610CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0610CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0610 concepts to external registries.';
+    displayName: 'ISIC-0610 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,30 @@ export interface CrudeLift extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      productionSettlements: $ObjectMetadata.Link<ProductionSettlement, true>;
-      wellIntake: $ObjectMetadata.Link<WellIntake, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic0610ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApiGravity'
+       *   display name: 'CanonicalTargetId'
        */
-      apiGravity: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BarrelVolume'
+       *   display name: 'ConceptNodeId'
        */
-      barrelVolume: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,21 +193,15 @@ export interface CrudeLift extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DestinationFacilityId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      destinationFacilityId: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +217,33 @@ export interface CrudeLift extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LiftId'
+       *   display name: 'MappingRelation'
        */
-      liftId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LiftTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      liftTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransportMode'
+       *   display name: 'RepositoryAnchorId'
        */
-      transportMode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface CrudeLift extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CrudeLift';
+    rid: 'ri.Isic0610CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CrudeLift = {
+export const Isic0610CrosswalkEdge = {
   type: 'object',
-  apiName: 'CrudeLift',
+  apiName: 'Isic0610CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CrudeLift',
+    rid: 'ri.Isic0610CrosswalkEdge',
   },
-} satisfies CrudeLift & { internalDoNotUseMetadata: { rid: string } } as CrudeLift;
+} satisfies Isic0610CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0610CrosswalkEdge;
