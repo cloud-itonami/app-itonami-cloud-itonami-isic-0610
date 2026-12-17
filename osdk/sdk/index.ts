@@ -1,22 +1,16 @@
-export {
-  certifyOperator,
-  performSafetyAssessment,
-  recordCrudeLift,
-  registerWellIntake,
-  settleProduction,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CrudeLift,
-  OperatorProfile,
-  ProductionSettlement,
-  RegulatoryJurisdiction,
-  WellIntake,
-  WellSafetyAssessment,
+  RepositoryAnchor,
+  Isic0610ConceptNode,
+  Isic0610CrosswalkEdge,
+  Isic0610Receipt,
+  Isic0610SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
